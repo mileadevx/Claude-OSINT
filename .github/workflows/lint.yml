@@ -9,7 +9,7 @@ on:
 jobs:
   markdown:
     name: Markdown lint
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: DavidAnson/markdownlint-cli2-action@v18
@@ -29,7 +29,7 @@ jobs:
 
   yaml-frontmatter:
     name: SKILL.md YAML frontmatter
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - name: Validate YAML frontmatter is parseable
@@ -65,7 +65,7 @@ jobs:
 
   python-helper:
     name: Validate secret_scan.py
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -89,7 +89,7 @@ jobs:
 
   shellcheck:
     name: Shell script lint
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: ludeeus/action-shellcheck@master
